@@ -7,6 +7,15 @@
  */
 function canCastSpell(isSpellPrepared, hasScroll) {
   // TODO
+  if (isSpellPrepared === true){
+    return true;
+  }
+  else if (hasScroll){
+    return true;
+  }
+  else{
+    return false;
+  }
 }
 
 /**
@@ -18,6 +27,15 @@ function canCastSpell(isSpellPrepared, hasScroll) {
  */
 function isHidden(hiding, aware) {
   // TODO
+  if (hiding){
+    return true;
+  }
+  else if (aware === false){
+    return true;
+  }
+  else{
+    return false;
+  }
 }
 
 /**
@@ -29,6 +47,13 @@ function isHidden(hiding, aware) {
  */
 function doesStrikeHit(attack, ac) {
   // TODO
+  if (attack >= ac){
+    return true;
+  }
+  else{
+    return false;
+  }
+  
 }
 
 /**
@@ -40,6 +65,12 @@ function doesStrikeHit(attack, ac) {
  */
 function doesStrikeCrit(attack, ac) {
   // TODO
+  if ((attack - ac) > 10) {
+    return true;
+  }
+  else{
+    return false;
+  }
 }
 
 /**
@@ -52,6 +83,13 @@ function doesStrikeCrit(attack, ac) {
  */
 function heal(maxHp, currentHp, healAmount) {
   // TODO
+  const newHp = currentHp + healAmount;
+  if (newHp >= maxHp){
+    return maxHp;
+  }
+  else{
+    return newHp;
+  }
 }
 
 /**
@@ -72,6 +110,21 @@ function heal(maxHp, currentHp, healAmount) {
  */
 function getProficiencyBonus(level, rank) {
   // TODO
+  if (rank === "untrained"){
+    return 0;
+  }
+  else if (rank === "trained"){
+    return level + 2;
+  }
+  else if (rank === "expert"){
+    return level + 4;
+  }
+  else if (rank === "master"){
+    return level + 6;
+  }
+  else if (rank === "legendary"){
+    return level + 8;
+  }
 }
 
 /**
@@ -86,6 +139,15 @@ function getProficiencyBonus(level, rank) {
  */
 function getCoverBonus(behindObstacle, takingCover) {
   // TODO
+  if (behindObstacle===true && takingCover===true){
+    return 4;
+  }
+  else if (behindObstacle===true && takingCover===false){
+    return 2;
+  }
+  else{
+    return 0;
+  }
 }
 
 /**
@@ -102,6 +164,15 @@ function getCoverBonus(behindObstacle, takingCover) {
  */
 function getRemainingHp(maxHp, currentHp, damage) {
   // TODO
+  if ((currentHp - damage) > 0){
+    return currentHp - damage;
+  }
+  else if (damage > (2 * maxHp)){
+    return -1;
+  }
+  else {
+    return 0;
+  }
 }
 
 /**
@@ -114,7 +185,29 @@ function getRemainingHp(maxHp, currentHp, damage) {
  */
 function canSee(light, vision) {
   // TODO
-}
+  if (vision === "dark"){
+    return true;
+  }
+
+  else if (vision === "low-light"){
+    if (light === "dark"){
+      return false;
+    }
+    else{
+      return true;
+    }
+  }
+
+  else if (vision === "average"){
+    if (light === "bright"){
+      return true;
+    }
+    else {
+      return false;
+    }
+  }
+} 
+
 
 /**
  * A strike deals damage if it hits, unless the strike is a critical hit,
@@ -128,4 +221,13 @@ function canSee(light, vision) {
  */
 function getStrikeDamage(attack, ac, damage) {
   // TODO
+  if (doesStrikeHit(attack,ac) === false){
+    return 0;
+  }
+  else if (doesStrikeCrit(attack, ac)){
+    return 2 * damage;
+  }
+  else {
+    return damage;
+  }
 }
